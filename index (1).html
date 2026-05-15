@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Swadeshi · Apna Desh, Apna Bazaar</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen" class="auth-bg">
+  <div class="auth-overlay"></div>
+  <div class="auth-inner">
+    <div class="auth-left">
+      <div class="logo-row">
+        <span class="logo-box">स्व</span>
+        <span>
+          <span class="logo-name">Swa<span class="gold">deshi</span></span>
+          <span class="logo-sub">Apna Desh, Apna Bazaar</span>
+        </span>
+      </div>
+      <p class="auth-tag">Swadeshi: Local items, delivered fast</p>
+      <h1 class="auth-h1">
+        <span>Buy </span><span class="word-cycle-wrap"><span class="word-cycle" id="cycle-word">Local</span></span><br/>
+        <span class="auth-h1-sub">Support Bharat.</span>
+      </h1>
+      <p class="auth-desc">Buyers shop from local vendors, track riders live. Vendors list products and manage orders in real time.</p>
+    </div>
+    <div class="auth-card">
+      <p class="section-label">Get started</p>
+      <h2 class="card-title">Continue to Swadeshi</h2>
+      <div class="role-toggle">
+        <button class="role-btn active" id="role-buyer" onclick="setRole('user')">Buyer</button>
+        <button class="role-btn" id="role-vendor" onclick="setRole('vendor')">Vendor</button>
+      </div>
+      <div class="form-group">
+        <label id="name-label">Full name</label>
+        <input id="auth-name" placeholder="Amit Patel" />
+      </div>
+      <div class="form-group">
+        <label>Phone number</label>
+        <input id="auth-phone" placeholder="9876543210" />
+      </div>
+      <div class="form-group">
+        <label id="addr-label">Delivery address</label>
+        <input id="auth-addr" placeholder="Sector 14, Gandhinagar" />
+      </div>
+      <p class="auth-error" id="auth-error"></p>
+      <button class="btn-primary full-width" onclick="submitAuth()">Sign up and enter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <button class="logo-row" onclick="goHome()">
+        <span class="logo-box">स्व</span>
+        <span>
+          <span class="logo-name">Swa<span class="gold">deshi</span></span>
+          <span class="logo-sub" id="header-sub">Buyer app</span>
+        </span>
+      </button>
+      <div class="header-actions">
+        <button class="btn-ghost" onclick="logout()">Logout</button>
+      </div>
+    </div>
+    <div class="hero-text">
+      <p class="section-label light" id="hero-welcome">Welcome, User</p>
+      <h1 class="hero-h1">
+        Buy <span class="word-cycle-wrap inline"><span class="word-cycle" id="app-cycle-word">Local</span></span><br/>
+        <span>Support Bharat.</span>
+      </h1>
+      <div class="hero-btns">
+        <button class="btn-saffron" onclick="goHome()">Start Shopping</button>
+        <button class="btn-outline-white" onclick="switchTab('track')">Track Order</button>
+      </div>
+    </div>
+    <div class="tricolor-bar"></div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="app-nav" id="app-nav"></nav>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- CONTENT -->
+  <main class="app-content" id="app-content"></main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
